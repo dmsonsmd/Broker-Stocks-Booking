@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DM SONS METAL — Live Stock & Broker Booking Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --green: #15803d;
+            --green-soft: #dcfce7;
+            --amber: #b45309;
+            --amber-soft: #fef3c7;
+            --red: #b91c1c;
+            --red-soft: #fee2e2;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+            --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.10);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 84px;
+            background: var(--bg);
+            color: var(--slate-900);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+        .num { font-variant-numeric: tabular-nums; }
+        .container { max-width: 1420px; margin: 0 auto; }
+
+        /* Top Dark Executive Header */
+        .hero-bar {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: var(--shadow-md);
+        }
+        .brand-wrap { display: flex; align-items: center; gap: 14px; }
+        .brand-logo {
+            width: 44px; height: 44px; border-radius: 11px;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 16px; letter-spacing: 0.5px; color: #fff;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+            flex-shrink: 0;
+        }
+        .hero-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.2px; }
+        .live-meta {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 12px; color: #cbd5e1; margin-top: 4px;
+        }
+        .pulse-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+            box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+            animation: pulse 2s infinite;
+            flex-shrink: 0;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+            70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        .hero-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .broker-box {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 7px 14px; border-radius: 10px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .broker-box:focus-within {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #60a5fa;
+        }
+        .broker-box label {
+            font-size: 10.5px; font-weight: 700; color: #93c5fd;
+            text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+        }
+        .broker-box input {
+            border: none; background: transparent; color: #ffffff;
+            font-size: 13.5px; font-weight: 700; width: 155px; outline: none;
+            text-transform: uppercase;
+        }
+        .broker-box input::placeholder { color: #94a3b8; font-weight: 500; }
+
+        .btn {
+            border: none; padding: 9px 14px; border-radius: 9px;
+            font-size: 13px; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            transition: all 0.15s ease; text-decoration: none;
+        }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); }
+        .btn:active:not(:disabled) { transform: translateY(0); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.12); color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .btn-glass:hover { background: rgba(255, 255, 255, 0.2); }
+        .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25); }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+        .btn-dark { background: var(--slate-900); color: #fff; }
+        .btn-outline { background: #fff; color: var(--slate-700); border: 1px solid #cbd5e1; }
+        .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-400); }
+        .btn-wa { background: #16a34a; color: #fff; }
+        .btn-wa:hover { background: #15803d; }
+        .btn-danger {
+            background: var(--red-soft); color: var(--red);
+            border: 1px solid #fecaca; padding: 5px 10px; font-size: 12px; border-radius: 7px;
+        }
+        .btn-danger:hover { background: #fecaca; }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px; margin-bottom: 18px;
+        }
+        .kpi-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 16px 18px;
+            box-shadow: var(--shadow-sm); position: relative; overflow: hidden;
+            border-left: 4px solid var(--primary);
+        }
+        .kpi-card.kpi-green { border-left-color: #16a34a; }
+        .kpi-card.kpi-blue { border-left-color: #2563eb; }
+        .kpi-card.kpi-amber { border-left-color: #d97706; }
+        .kpi-card.kpi-slate { border-left-color: #0f172a; }
+
+        .kpi-top { display: flex; justify-content: space-between; align-items: center; }
+        .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.4px; }
+        .kpi-icon {
+            width: 28px; height: 28px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; font-size: 14px;
+        }
+        .kpi-val { font-size: 25px; font-weight: 800; margin: 6px 0 3px; letter-spacing: -0.4px; }
+        .kpi-sub { font-size: 12px; color: var(--slate-500); font-weight: 500; }
+
+        /* Navigation & Material Pill Switchers */
+        .toolbar-row {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+        }
+        .main-tabs {
+            display: inline-flex; background: #e2e8f0; padding: 4px; border-radius: 11px; gap: 4px;
+        }
+        .tab-btn {
+            border: none; background: transparent; color: var(--slate-600);
+            padding: 9px 16px; border-radius: 8px; font-size: 13px; font-weight: 700;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .tab-btn.active {
+            background: #ffffff; color: var(--slate-900); box-shadow: var(--shadow-sm);
+        }
+
+        .cat-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-pill {
+            border: 1px solid #cbd5e1; background: #ffffff; color: var(--slate-700);
+            padding: 8px 14px; border-radius: 20px; font-size: 12.5px; font-weight: 700;
+            cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 6px;
+        }
+        .cat-pill:hover { border-color: var(--primary); color: var(--primary); }
+        .cat-pill.active {
+            background: var(--primary); color: #ffffff; border-color: var(--primary);
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+        }
+        .pill-cnt {
+            background: rgba(15, 23, 42, 0.08); padding: 1px 7px; border-radius: 10px; font-size: 11px;
+        }
+        .cat-pill.active .pill-cnt { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+        /* Main Split Grid */
+        .layout-split {
+            display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(340px, 1fr);
+            gap: 18px; align-items: start;
+        }
+        @media (max-width: 1080px) {
+            .layout-split { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm);
+        }
+        .card-head {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 8px; margin-bottom: 14px; padding-bottom: 12px;
+            border-bottom: 1px solid var(--slate-100);
+        }
+        .card-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--slate-900); }
+
+        /* Filter Inputs */
+        .filters {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px; margin-bottom: 14px;
+        }
+        .input-icon-wrap { position: relative; }
+        .input-icon-wrap input {
+            width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-size: 13px; background: var(--slate-50);
+            color: var(--slate-900); outline: none; transition: all 0.15s;
+        }
+        .input-icon-wrap input:focus {
+            background: #ffffff; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Stock Table */
+        .table-wrap {
+            max-height: 580px; overflow: auto;
+            border: 1px solid var(--border); border-radius: 10px;
+        }
+        .table-wrap::-webkit-scrollbar { width: 7px; height: 7px; }
+        .table-wrap::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        th {
+            background: var(--slate-50); color: var(--slate-600);
+            padding: 11px 12px; position: sticky; top: 0;
+            border-bottom: 1px solid var(--border); font-size: 11px;
+            font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+            white-space: nowrap; z-index: 2;
+        }
+        td { padding: 11px 12px; border-bottom: 1px solid var(--slate-100); vertical-align: middle; }
+        tr.stock-row:hover td { background: #f8fafc; }
+        tr.stock-row.in-cart td { background: #eff6ff; }
+
+        .badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 9px; border-radius: 99px; font-size: 11px;
+            font-weight: 700; white-space: nowrap;
+        }
+        .b-plate { background: #dbeafe; color: #1d4ed8; }
+        .b-bar { background: #dcfce7; color: #15803d; }
+        .b-coil { background: #fef3c7; color: #b45309; }
+        .b-free { background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 800; }
+        .b-low { background: #fef9c3; color: #854d0e; font-size: 12px; font-weight: 800; }
+        .b-zero { background: #fee2e2; color: #b91c1c; font-size: 12px; font-weight: 800; }
+        .b-held { background: #ffedd5; color: #c2410c; }
+        .b-cart-tag { background: #1d4ed8; color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px; margin-left: 6px; }
+
+        .loc-chip {
+            display: inline-block; background: var(--slate-100); color: var(--slate-700);
+            padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+        }
+
+        /* Expandable Unit Drawer */
+        .unit-drawer { background: #f8fafc; border-top: 1px dashed #cbd5e1; padding: 12px 16px; }
+        .unit-row {
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 10px; padding: 8px 10px; margin-bottom: 6px;
+            background: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+            font-size: 12.5px; flex-wrap: wrap;
+        }
+        .unit-row:last-child { margin-bottom: 0; }
+
+        /* Sticky Booking Slip */
+        .cart-card {
+            position: sticky; top: 18px;
+            border: 1.5px solid #bfdbfe;
+            box-shadow: var(--shadow-md);
+        }
+        .cart-empty {
+            text-align: center; color: var(--slate-500);
+            padding: 28px 14px; background: var(--slate-50);
+            border: 1px dashed #cbd5e1; border-radius: 10px; font-size: 13px; line-height: 1.5;
+        }
+        .cart-item {
+            background: var(--slate-50); border: 1px solid var(--border);
+            border-radius: 10px; padding: 11px 12px; margin-bottom: 10px;
+        }
+        .cart-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-size: 13px; }
+        .cart-controls {
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 8px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--slate-200);
+        }
+        .stepper { display: inline-flex; align-items: center; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; overflow: hidden; }
+        .stepper button {
+            border: none; background: var(--slate-100); color: var(--slate-800);
+            width: 28px; height: 28px; font-weight: 800; cursor: pointer; font-size: 14px;
+        }
+        .stepper button:hover { background: #e2e8f0; }
+        .stepper input {
+            width: 48px; height: 28px; border: none; text-align: center;
+            font-weight: 800; font-size: 13px; outline: none;
+        }
+
+        .cart-summary-strip {
+            display: flex; justify-content: space-between; align-items: center;
+            background: var(--primary-soft); border: 1px solid #bfdbfe;
+            border-radius: 9px; padding: 10px 14px; margin: 12px 0;
+            font-size: 13px; font-weight: 700; color: var(--primary-dark);
+        }
+
+        .form-field { display: flex; flex-direction: column; margin-bottom: 11px; }
+        .form-field label {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            color: var(--slate-600); margin-bottom: 5px; letter-spacing: 0.3px;
+        }
+        .form-field input, .form-field select {
+            padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px;
+            font-size: 13.5px; background: #fff; outline: none; transition: border-color 0.15s;
+        }
+        .form-field input:focus, .form-field select:focus {
+            border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .alert-box {
+            padding: 12px 14px; border-radius: 9px; font-size: 13px;
+            font-weight: 600; margin-top: 12px; display: none; line-height: 1.5;
+        }
+        .alert-ok { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; }
+        .alert-err { background: var(--red-soft); color: var(--red); border: 1px solid #fca5a5; }
+
+        .panel { display: none; }
+        .panel.active { display: block; }
+
+        /* Mobile Sticky Bottom Cart Bar */
+        .mobile-cart-bar {
+            display: none;
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--slate-900); color: #fff;
+            padding: 12px 18px; z-index: 50;
+            justify-content: space-between; align-items: center;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.2);
+        }
+        @media (max-width: 1080px) {
+            .mobile-cart-bar.has-items { display: flex; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Top Executive Header -->
+    <div class="hero-bar">
+        <div class="brand-wrap">
+            <div class="brand-logo">DM</div>
+            <div>
+                <h1 class="hero-title">DM SONS METAL — Live Stock &amp; Broker Booking</h1>
+                <div class="live-meta">
+                    <span class="pulse-dot"></span>
+                    <span id="syncStatus">Connecting to NEW STOCK inventory...</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-controls">
+            <div class="broker-box">
+                <label for="brokerNameInput">Broker:</label>
+                <input type="text" id="brokerNameInput" list="brokerDatalist" placeholder="ENTER YOUR NAME">
+                <datalist id="brokerDatalist"></datalist>
+            </div>
+            <button class="btn btn-glass" onclick="loadLiveStock(true)">🔄 Refresh</button>
+            <a href="index.html" class="btn btn-glass">← Menu</a>
+        </div>
+    </div>
+
+    <!-- Dynamic KPI Strip -->
+    <div class="kpi-grid">
+        <div class="kpi-card kpi-green">
+            <div class="kpi-top">
+                <span class="kpi-label">Free Available Pieces</span>
+                <span class="kpi-icon" style="background:#dcfce7; color:#15803d;">📦</span>
+            </div>
+            <div class="kpi-val num" style="color:#15803d;" id="kpiFreePcs">0</div>
+            <div class="kpi-sub" id="kpiFreePcsSub">Ready for instant broker booking</div>
+        </div>
+        <div class="kpi-card kpi-blue">
+            <div class="kpi-top">
+                <span class="kpi-label">Free Available Weight</span>
+                <span class="kpi-icon" style="background:#dbeafe; color:#1d4ed8;">⚖️</span>
+            </div>
+            <div class="kpi-val num" style="color:#1d4ed8;" id="kpiFreeWt">0 MT</div>
+            <div class="kpi-sub" id="kpiFreeWtSub">Across Plates, Round Bars &amp; Coils</div>
+        </div>
+        <div class="kpi-card kpi-amber">
+            <div class="kpi-top">
+                <span class="kpi-label">Booked / On Hold</span>
+                <span class="kpi-icon" style="background:#fef3c7; color:#b45309;">🔒</span>
+            </div>
+            <div class="kpi-val num" style="color:#c2410c;" id="kpiBookedPcs">0 Pcs</div>
+            <div class="kpi-sub" id="kpiActiveHolds">0 active broker holds</div>
+        </div>
+        <div class="kpi-card kpi-slate">
+            <div class="kpi-top">
+                <span class="kpi-label">Your Booking Slip</span>
+                <span class="kpi-icon" style="background:#f1f5f9; color:#0f172a;">🛒</span>
+            </div>
+            <div class="kpi-val num" id="kpiCartPcs">0 Pcs</div>
+            <div class="kpi-sub" id="kpiCartWt">0.000 MT selected</div>
+        </div>
+    </div>
+
+    <!-- Main View Tabs + Quick Category Pills -->
+    <div class="toolbar-row">
+        <div class="main-tabs">
+            <button class="tab-btn active" id="tabStockBtn" onclick="switchTab('stock')">
+                🏭 Live Available Stock (<span id="grpCount">0</span>)
+            </button>
+            <button class="tab-btn" id="tabBookingsBtn" onclick="switchTab('bookings')">
+                🔒 Active Broker Bookings (<span id="activeBkCount">0</span>)
+            </button>
+        </div>
+
+        <div class="cat-pills" id="catPillsBar">
+            <button type="button" class="cat-pill active" data-cat="ALL" onclick="selectCategory('ALL')">
+                All Materials <span class="pill-cnt" id="cntAll">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="PLATE" onclick="selectCategory('PLATE')">
+                🟦 Plates <span class="pill-cnt" id="cntPlate">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="ROUND BAR" onclick="selectCategory('ROUND BAR')">
+                🟩 Round Bars <span class="pill-cnt" id="cntBar">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="COIL" onclick="selectCategory('COIL')">
+                🟨 Coils <span class="pill-cnt" id="cntCoil">0</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- TAB 1: LIVE STOCK + BOOKING CART -->
+    <div class="panel active" id="panelStock">
+        <div class="layout-split">
+            <!-- Left: Live Stock Table -->
+            <div class="card">
+                <div class="card-head">
+                    <h2>Live Godown Stock</h2>
+                    <div style="display:flex; align-items:center; gap:10px;">
+                        <span style="font-size:12px; color:#64748b;" id="filterInfo">Loading...</span>
+                        <button type="button" id="btnResetFilters" class="btn btn-outline" style="padding:4px 10px; font-size:11.5px; display:none;" onclick="resetFilters()">✕ Reset Filters</button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="input-icon-wrap">
+                        <input type="text" id="fltGrade" placeholder="🔍 Grade (e.g. SA 516/60)" oninput="renderStockGroups()">
+                    </div>
+                    <div class="input-icon-wrap">
+                        <input type="text" id="fltMake" placeholder="🔍 Make (e.g. AM/NS, JSW)" oninput="renderStockGroups()">
+                    </div>
+                    <div class="input-icon-wrap">
+                        <input type="text" id="fltSize" placeholder="🔍 Thick / Dia / Size" oninput="renderStockGroups()">
+                    </div>
+                    <div class="input-icon-wrap">
+                        <input type="text" id="fltHeat" placeholder="🔍 Heat / Plate / Shed" oninput="renderStockGroups()">
+                    </div>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Type</th>
+                                <th>Grade</th>
+                                <th>Make</th>
+                                <th>Size / Spec</th>
+                                <th>Free Stock</th>
+                                <th>Held</th>
+                                <th>Free Wt</th>
+                                <th>Location</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTbody">
+                            <tr><td colspan="9" style="text-align:center; padding:32px; color:#64748b;">Loading live NEW STOCK inventory...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Right: Atomic Booking Slip -->
+            <div class="card cart-card" id="bookingSlipCard">
+                <div class="card-head">
+                    <h2>🔒 Stock Booking Slip</h2>
+                    <button class="btn btn-outline" style="padding:4px 10px; font-size:12px;" onclick="clearCart()">Clear All</button>
+                </div>
+
+                <div id="cartList">
+                    <div class="cart-empty">
+                        Click <b>+ Book</b> on any stock row on the left,<br>
+                        or click <b>▼ Plates</b> to pick an exact Heat &amp; Plate No.
+                    </div>
+                </div>
+
+                <div class="cart-summary-strip" id="cartSummaryStrip" style="display:none;">
+                    <span id="cartStripPcs">0 Pieces Selected</span>
+                    <span class="mono" id="cartStripWt">0.000 MT</span>
+                </div>
+
+                <div style="border-top:1px solid var(--slate-200); padding-top:14px; margin-top:8px;">
+                    <div class="form-field">
+                        <label>Client / Party Name *</label>
+                        <input type="text" id="partyNameInput" placeholder="Enter Buyer / Party Name">
+                    </div>
+                    <div class="form-field">
+                        <label>Hold Validity Duration *</label>
+                        <select id="holdHoursSelect">
+                            <option value="24" selected>24 Hours Hold</option>
+                            <option value="48">48 Hours Hold</option>
+                            <option value="72">72 Hours Hold</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Remarks / Rate / Delivery Note</label>
+                        <input type="text" id="bookingNotesInput" placeholder="Optional note (e.g. Rate agreed, lifting tomorrow)">
+                    </div>
+
+                    <button class="btn btn-primary" id="btnConfirmBooking" style="width:100%; padding:13px; font-size:14.5px;" onclick="submitBooking()">
+                        🔒 Confirm &amp; Lock Stock Booking
+                    </button>
+                    <button class="btn btn-wa" id="btnShareBookingWA" style="width:100%; padding:12px; margin-top:10px; display:none;" onclick="shareLastBookingWA()">
+                        📲 Share Booking Confirmation on WhatsApp
+                    </button>
+
+                    <div id="bookingAlert" class="alert-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: ACTIVE BROKER BOOKINGS -->
+    <div class="panel" id="panelBookings">
+        <div class="card">
+            <div class="card-head">
+                <h2>🔒 Active Broker Bookings &amp; Holds</h2>
+                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                    <input type="text" id="fltBookingsSearch" placeholder="🔍 Search Booking ID, Broker, Party, Heat..." style="padding:7px 11px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; outline:none;" oninput="renderBookingsTable()">
+                    <label style="font-size:12.5px; font-weight:700; color:#334155; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+                        <input type="checkbox" id="chkOnlyMyBookings" onchange="renderBookingsTable()"> Only My Bookings
+                    </label>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Booked Time</th>
+                            <th>Broker</th>
+                            <th>Party Name</th>
+                            <th>Material</th>
+                            <th>Grade / Make</th>
+                            <th>Size</th>
+                            <th>Pcs</th>
+                            <th>Wt (MT)</th>
+                            <th>Assigned Heat / Plate</th>
+                            <th>Expires At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTbody">
+                        <tr><td colspan="12" style="text-align:center; padding:24px; color:#64748b;">Loading active bookings...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Floating Cart Bar -->
+<div class="mobile-cart-bar" id="mobileCartBar">
+    <div>
+        <div style="font-size:13px; font-weight:800;" id="mobCartTitle">0 Pcs in Booking Slip</div>
+        <div style="font-size:11.5px; color:#93c5fd;" id="mobCartSub">0.000 MT selected</div>
+    </div>
+    <button class="btn btn-primary" style="padding:9px 16px;" onclick="scrollToCart()">Review &amp; Book ↓</button>
+</div>
+
+<script>
+    // ⚠️ PASTE YOUR DEPLOYED BROKERSTOCK.GS WEB APP URL HERE
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwC95PKmzYrhzSpNsIozog8vosglIBQfaGxbz8hLE-3iEWFhb5zVTY5P1GZcQXcOJl7cw/exec";
+
+    let stockGroups = [];
+    let activeBookings = [];
+    let cart = [];
+    let expandedGroups = {};
+    let selectedCategory = "ALL";
+    let lastConfirmedBooking = null;
+    let isSubmitting = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedBroker = localStorage.getItem("dms_broker_name");
+        if (savedBroker) document.getElementById('brokerNameInput').value = savedBroker;
+
+        if (WEB_APP_URL === "PASTE_YOUR_BROKER_STOCK_WEB_APP_URL_HERE") {
+            document.getElementById('stockTbody').innerHTML =
+                `<tr><td colspan="9" style="color:#b91c1c; text-align:center; padding:24px;">Deploy <b>BrokerStock.gs</b> as a Web App and paste its URL into <code>WEB_APP_URL</code>.</td></tr>`;
+            return;
+        }
+
+        loadLiveStock(true);
+        setInterval(() => {
+            if (!isSubmitting) loadLiveStock(false);
+        }, 30000);
+    });
+
+    document.getElementById('brokerNameInput').addEventListener('input', (e) => {
+        localStorage.setItem("dms_broker_name", e.target.value.trim().toUpperCase());
+        renderBookingsTable();
+    });
+
+    function switchTab(tab) {
+        document.getElementById('tabStockBtn').classList.toggle('active', tab === 'stock');
+        document.getElementById('tabBookingsBtn').classList.toggle('active', tab === 'bookings');
+        document.getElementById('panelStock').classList.toggle('active', tab === 'stock');
+        document.getElementById('panelBookings').classList.toggle('active', tab === 'bookings');
+        document.getElementById('catPillsBar').style.display = tab === 'stock' ? 'flex' : 'none';
+    }
+
+    function selectCategory(cat) {
+        selectedCategory = cat;
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.cat === cat);
+        });
+        renderStockGroups();
+    }
+
+    function resetFilters() {
+        selectedCategory = "ALL";
+        document.querySelectorAll('.cat-pill').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.cat === "ALL");
+        });
+        document.getElementById('fltGrade').value = "";
+        document.getElementById('fltMake').value = "";
+        document.getElementById('fltSize').value = "";
+        document.getElementById('fltHeat').value = "";
+        renderStockGroups();
+    }
+
+    function scrollToCart() {
+        const el = document.getElementById('bookingSlipCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function loadLiveStock(showLoader) {
+        if (showLoader) {
+            document.getElementById('syncStatus').textContent = "Syncing live stock...";
+        }
+        fetch(WEB_APP_URL)
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) throw new Error(data.error || "Failed to load stock");
+                stockGroups = data.groups || [];
+                activeBookings = data.activeBookings || [];
+
+                document.getElementById('syncStatus').textContent = "Live synced • " + data.serverTime;
+                document.getElementById('activeBkCount').textContent = activeBookings.length;
+
+                document.getElementById('brokerDatalist').innerHTML = (data.knownBrokers || [])
+                    .map(b => `<option value="${b.replace(/"/g, '&quot;')}">`).join('');
+
+                updateCategoryPillCounts();
+                reconcileCartWithLiveStock();
+                renderStockGroups();
+                renderBookingsTable();
+                renderCart();
+            })
+            .catch(err => {
+                document.getElementById('syncStatus').textContent = "Sync error: " + err.message;
+            });
+    }
+
+    function updateCategoryPillCounts() {
+        let allPcs = 0, platePcs = 0, barPcs = 0, coilPcs = 0;
+        stockGroups.forEach(g => {
+            const p = g.freePcs || 0;
+            allPcs += p;
+            if (g.category === "PLATE") platePcs += p;
+            else if (g.category === "ROUND BAR") barPcs += p;
+            else if (g.category === "COIL") coilPcs += p;
+        });
+        document.getElementById('cntAll').textContent = allPcs.toLocaleString("en-IN");
+        document.getElementById('cntPlate').textContent = platePcs.toLocaleString("en-IN");
+        document.getElementById('cntBar').textContent = barPcs.toLocaleString("en-IN");
+        document.getElementById('cntCoil').textContent = coilPcs.toLocaleString("en-IN");
+    }
+
+    function reconcileCartWithLiveStock() {
+        cart = cart.filter(item => {
+            if (item.unitId) {
+                let liveUnit = null;
+                stockGroups.forEach(g => {
+                    const found = (g.units || []).find(u => u.unitId === item.unitId);
+                    if (found) liveUnit = found;
+                });
+                if (!liveUnit || liveUnit.freePcs <= 0) return false;
+                if (item.pcs > liveUnit.freePcs) item.pcs = liveUnit.freePcs;
+                return true;
+            } else {
+                const liveGrp = stockGroups.find(g => g.groupKey === item.groupKey);
+                if (!liveGrp || liveGrp.freePcs <= 0) return false;
+                if (item.pcs > liveGrp.freePcs) item.pcs = liveGrp.freePcs;
+                return true;
+            }
+        });
+    }
+
+    function renderStockGroups() {
+        const catQ   = selectedCategory;
+        const gradeQ = document.getElementById('fltGrade').value.trim().toLowerCase();
+        const makeQ  = document.getElementById('fltMake').value.trim().toLowerCase();
+        const sizeQ  = document.getElementById('fltSize').value.trim().toLowerCase();
+        const heatQ  = document.getElementById('fltHeat').value.trim().toLowerCase();
+
+        const hasAnyFilter = catQ !== "ALL" || Boolean(gradeQ || makeQ || sizeQ || heatQ);
+        document.getElementById('btnResetFilters').style.display = hasAnyFilter ? 'inline-flex' : 'none';
+
+        const filtered = stockGroups.filter(g => {
+            if (catQ !== "ALL" && g.category !== catQ) return false;
+            if (gradeQ && !g.grade.toLowerCase().includes(gradeQ)) return false;
+            if (makeQ && !g.make.toLowerCase().includes(makeQ)) return false;
+            if (sizeQ && !g.sizeLabel.toLowerCase().includes(sizeQ)) return false;
+            if (heatQ) {
+                const unitHay = (g.units || []).map(u => `${u.heat} ${u.plate} ${u.area}`).join(" ").toLowerCase();
+                if (!unitHay.includes(heatQ) && !g.locationStr.toLowerCase().includes(heatQ)) return false;
+            }
+            return true;
+        });
+
+        // Update Top KPI Cards dynamically based on selected material & active filters
+        let dynamicFreePcs = 0;
+        let dynamicFreeWt = 0;
+        let dynamicBookedPcs = 0;
+
+        filtered.forEach(g => {
+            dynamicFreePcs += (g.freePcs || 0);
+            dynamicFreeWt += (g.freeWtMt || 0);
+            dynamicBookedPcs += (g.bookedPcs || 0);
+        });
+
+        const matchingBookings = catQ === "ALL"
+            ? activeBookings
+            : activeBookings.filter(b => String(b.category || "").toUpperCase() === catQ);
+
+        const catLabelMap = {
+            "ALL": "Across Plates, Round Bars & Coils",
+            "PLATE": "Plates Stock Only",
+            "ROUND BAR": "Round Bars Stock Only",
+            "COIL": "Coils Stock Only"
+        };
+        const hasTextFilter = Boolean(gradeQ || makeQ || sizeQ || heatQ);
+        const catDesc = catLabelMap[catQ] || catQ;
+
+        document.getElementById('kpiFreePcs').textContent = dynamicFreePcs.toLocaleString("en-IN");
+        document.getElementById('kpiFreePcsSub').textContent = hasTextFilter
+            ? `Filtered • ${catDesc}`
+            : (catQ === "ALL" ? "Ready for instant broker booking" : catDesc);
+
+        const roundedWt = Math.round(dynamicFreeWt * 100) / 100;
+        document.getElementById('kpiFreeWt').textContent = roundedWt.toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " MT";
+        document.getElementById('kpiFreeWtSub').textContent = hasTextFilter
+            ? `Filtered weight (${catDesc})`
+            : catDesc;
+
+        document.getElementById('kpiBookedPcs').textContent = dynamicBookedPcs.toLocaleString("en-IN") + " Pcs";
+        document.getElementById('kpiActiveHolds').textContent =
+            `${matchingBookings.length} active broker hold(s)${catQ !== "ALL" ? " (" + catQ + ")" : ""}`;
+
+        document.getElementById('grpCount').textContent = filtered.length;
+        document.getElementById('filterInfo').textContent = `Showing ${Math.min(filtered.length, 150)} of ${filtered.length} specs`;
+
+        const tbody = document.getElementById('stockTbody');
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:32px; color:#64748b;">No matching stock found for current filters.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = "";
+        filtered.slice(0, 150).forEach(g => {
+            const catClass = g.category === "PLATE" ? "b-plate" : (g.category === "ROUND BAR" ? "b-bar" : "b-coil");
+            const freeClass = g.freePcs === 0 ? "b-zero" : (g.freePcs <= 2 ? "b-low" : "b-free");
+            const isExpanded = !!expandedGroups[g.groupKey];
+
+            const inCartPcs = cart
+                .filter(c => c.groupKey === g.groupKey)
+                .reduce((acc, c) => acc + c.pcs, 0);
+
+            const tr = document.createElement('tr');
+            tr.className = "stock-row" + (inCartPcs > 0 ? " in-cart" : "");
+            tr.innerHTML = `
+                <td><span class="badge ${catClass}">${g.category}</span></td>
+                <td><b>${g.grade}</b></td>
+                <td>${g.make}</td>
+                <td><b>${g.sizeLabel}</b>${inCartPcs > 0 ? `<span class="b-cart-tag">${inCartPcs} in slip</span>` : ""}</td>
+                <td class="num"><span class="badge ${freeClass}">${g.freePcs} free</span></td>
+                <td class="num">${g.bookedPcs > 0 ? `<span class="badge b-held">${g.bookedPcs} held</span>` : `<span style="color:#94a3b8;">0</span>`}</td>
+                <td class="mono">${g.freeWtMt > 0 ? g.freeWtMt + " MT" : "-"}</td>
+                <td><span class="loc-chip">${g.locationStr}</span></td>
+                <td style="white-space:nowrap;">
+                    <button class="btn btn-primary" style="padding:6px 11px; font-size:12px;" ${g.freePcs <= 0 ? "disabled" : ""} onclick='addGroupToCart(${JSON.stringify(g.groupKey)})'>+ Book</button>
+                    <button class="btn btn-outline" style="padding:6px 9px; font-size:11.5px;" onclick='toggleExpandGroup(${JSON.stringify(g.groupKey)})'>${isExpanded ? "▲ Hide" : "▼ Plates"}</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+
+            if (isExpanded) {
+                const detailTr = document.createElement('tr');
+                const unitsHtml = (g.units || []).map(u => {
+                    const statusBadge = u.freePcs > 0
+                        ? `<span class="badge b-free">${u.freePcs} free</span>`
+                        : `<span class="badge b-zero">BOOKED (${u.bookedPcs})</span>`;
+                    const remTxt = u.remarks ? `<span style="color:#b45309; font-weight:700;">[${u.remarks}]</span>` : "";
+                    return `
+                        <div class="unit-row">
+                            <div>
+                                <span class="mono"><b>Heat:</b> ${u.heat}</span> &nbsp;|&nbsp;
+                                <span class="mono"><b>Plate/ID:</b> ${u.plate}</span> &nbsp;|&nbsp;
+                                <b>Shed:</b> ${u.area} &nbsp;|&nbsp;
+                                <span class="mono"><b>Wt:</b> ${u.unitWtMt} MT/pc</span> ${remTxt}
+                            </div>
+                            <div style="display:flex; gap:8px; align-items:center;">
+                                ${statusBadge}
+                                <button class="btn btn-dark" style="padding:5px 10px; font-size:11.5px;" ${u.freePcs <= 0 ? "disabled" : ""} onclick='addUnitToCart(${JSON.stringify(g.groupKey)}, ${JSON.stringify(u.unitId)})'>+ Pick Exact</button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                detailTr.innerHTML = `<td colspan="9" class="unit-drawer">${unitsHtml || "No piece rows"}</td>`;
+                tbody.appendChild(detailTr);
+            }
+        });
+    }
+
+    function toggleExpandGroup(gKey) {
+        expandedGroups[gKey] = !expandedGroups[gKey];
+        renderStockGroups();
+    }
+
+    function addGroupToCart(gKey) {
+        const g = stockGroups.find(x => x.groupKey === gKey);
+        if (!g || g.freePcs <= 0) return;
+
+        const existing = cart.find(c => !c.unitId && c.groupKey === gKey);
+        if (existing) {
+            if (existing.pcs < g.freePcs) existing.pcs++;
+            else alert(`Maximum ${g.freePcs} free piece(s) available for this spec.`);
+        } else {
+            const avgWt = g.freePcs > 0 ? (g.freeWtMt / g.freePcs) : 0;
+            cart.push({
+                groupKey: g.groupKey,
+                unitId: "",
+                label: `${g.grade} | ${g.make} | ${g.sizeLabel}`,
+                subLabel: `Auto-allocate from ${g.locationStr} (Max ${g.freePcs} free)`,
+                pcs: 1,
+                maxPcs: g.freePcs,
+                unitWtMt: avgWt
+            });
+        }
+        renderCart();
+        renderStockGroups();
+    }
+
+    function addUnitToCart(gKey, unitId) {
+        const g = stockGroups.find(x => x.groupKey === gKey);
+        if (!g) return;
+        const u = (g.units || []).find(x => x.unitId === unitId);
+        if (!u || u.freePcs <= 0) return;
+
+        const existing = cart.find(c => c.unitId === unitId);
+        if (existing) {
+            if (existing.pcs < u.freePcs) existing.pcs++;
+            else alert(`Maximum ${u.freePcs} free piece(s) available on this plate/row.`);
+        } else {
+            cart.push({
+                groupKey: g.groupKey,
+                unitId: u.unitId,
+                label: `${g.grade} | ${g.sizeLabel}`,
+                subLabel: `Exact Heat: ${u.heat} | Plate: ${u.plate} (${u.area})`,
+                pcs: 1,
+                maxPcs: u.freePcs,
+                unitWtMt: u.unitWtMt
+            });
+        }
+        renderCart();
+        renderStockGroups();
+    }
+
+    function stepCartPcs(idx, delta) {
+        const nextVal = (cart[idx].pcs || 1) + delta;
+        if (nextVal < 1) {
+            removeCartItem(idx);
+        } else {
+            updateCartPcs(idx, nextVal);
+        }
+    }
+
+    function updateCartPcs(idx, val) {
+        const n = parseInt(val, 10);
+        if (!n || n < 1) {
+            cart[idx].pcs = 1;
+        } else if (n > cart[idx].maxPcs) {
+            alert(`Only ${cart[idx].maxPcs} free piece(s) available right now.`);
+            cart[idx].pcs = cart[idx].maxPcs;
+        } else {
+            cart[idx].pcs = n;
+        }
+        renderCart();
+        renderStockGroups();
+    }
+
+    function removeCartItem(idx) {
+        cart.splice(idx, 1);
+        renderCart();
+        renderStockGroups();
+    }
+
+    function clearCart() {
+        cart = [];
+        renderCart();
+        renderStockGroups();
+    }
+
+    function renderCart() {
+        const listEl = document.getElementById('cartList');
+        const stripEl = document.getElementById('cartSummaryStrip');
+        const mobBar = document.getElementById('mobileCartBar');
+        let totalPcs = 0;
+        let totalWt = 0;
+
+        if (cart.length === 0) {
+            listEl.innerHTML = `<div class="cart-empty">Click <b>+ Book</b> on any stock row on the left,<br>or click <b>▼ Plates</b> to pick an exact Heat &amp; Plate No.</div>`;
+            stripEl.style.display = 'none';
+            mobBar.classList.remove('has-items');
+        } else {
+            listEl.innerHTML = "";
+            cart.forEach((it, idx) => {
+                totalPcs += it.pcs;
+                totalWt += (it.unitWtMt * it.pcs);
+                const div = document.createElement('div');
+                div.className = "cart-item";
+                div.innerHTML = `
+                    <div class="cart-item-top">
+                        <div>
+                            <b>${it.label}</b><br>
+                            <span style="font-size:11.5px; color:#475569;">${it.subLabel}</span>
+                        </div>
+                        <button class="btn btn-danger" onclick="removeCartItem(${idx})" title="Remove">✕</button>
+                    </div>
+                    <div class="cart-controls">
+                        <div class="stepper">
+                            <button type="button" onclick="stepCartPcs(${idx}, -1)">−</button>
+                            <input type="number" min="1" max="${it.maxPcs}" value="${it.pcs}" onchange="updateCartPcs(${idx}, this.value)">
+                            <button type="button" onclick="stepCartPcs(${idx}, 1)">+</button>
+                        </div>
+                        <span class="mono" style="font-size:12.5px; font-weight:700; color:#1d4ed8;">~${(it.unitWtMt * it.pcs).toFixed(2)} MT</span>
+                    </div>
+                `;
+                listEl.appendChild(div);
+            });
+
+            stripEl.style.display = 'flex';
+            document.getElementById('cartStripPcs').textContent = `${totalPcs} Piece(s) Selected`;
+            document.getElementById('cartStripWt').textContent = `${totalWt.toFixed(3)} MT`;
+
+            mobBar.classList.add('has-items');
+            document.getElementById('mobCartTitle').textContent = `${totalPcs} Piece(s) in Booking Slip`;
+            document.getElementById('mobCartSub').textContent = `${totalWt.toFixed(3)} MT selected`;
+        }
+
+        document.getElementById('kpiCartPcs').textContent = `${totalPcs} Pcs`;
+        document.getElementById('kpiCartWt').textContent = `${totalWt.toFixed(3)} MT selected`;
+    }
+
+    async function submitBooking() {
+        const brokerName = document.getElementById('brokerNameInput').value.trim().toUpperCase();
+        const partyName  = document.getElementById('partyNameInput').value.trim();
+        const holdHours  = parseInt(document.getElementById('holdHoursSelect').value, 10) || 24;
+        const notes      = document.getElementById('bookingNotesInput').value.trim();
+
+        if (!brokerName) {
+            document.getElementById('brokerNameInput').focus();
+            return alert("Please enter your Broker Name at the top right first.");
+        }
+        if (cart.length === 0) {
+            return alert("Please add at least one stock item to your booking slip.");
+        }
+        if (!partyName) {
+            document.getElementById('partyNameInput').focus();
+            return alert("Please enter the Client / Party Name.");
+        }
+
+        const btn = document.getElementById('btnConfirmBooking');
+        const alertBox = document.getElementById('bookingAlert');
+        btn.disabled = true;
+        isSubmitting = true;
+        alertBox.style.display = "block";
+        alertBox.className = "alert-box alert-ok";
+        alertBox.textContent = "Locking stock in real time & verifying availability...";
+
+        try {
+            const res = await fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: "book",
+                    brokerName: brokerName,
+                    partyName: partyName,
+                    holdHours: holdHours,
+                    notes: notes,
+                    items: cart.map(c => ({
+                        groupKey: c.groupKey,
+                        unitId: c.unitId,
+                        label: c.label,
+                        pcs: c.pcs
+                    }))
+                })
+            });
+
+            const result = await res.json();
+            if (!result.success) {
+                alertBox.className = "alert-box alert-err";
+                alertBox.textContent = result.error || "Booking failed.";
+                loadLiveStock(false);
+                return;
+            }
+
+            lastConfirmedBooking = result;
+            cart = [];
+            document.getElementById('partyNameInput').value = "";
+            document.getElementById('bookingNotesInput').value = "";
+
+            alertBox.className = "alert-box alert-ok";
+            alertBox.innerHTML =
+                `✅ <b>Booked &amp; Locked (${result.bookingId})!</b><br>` +
+                `Party: <b>${result.partyName}</b> • ${result.totalPcs} pc(s) (${result.totalWtMt} MT)<br>` +
+                `Valid until: <b>${result.expiresAt}</b>`;
+
+            document.getElementById('btnShareBookingWA').style.display = "block";
+            loadLiveStock(false);
+
+        } catch (err) {
+            alertBox.className = "alert-box alert-err";
+            alertBox.textContent = "Network Error: " + err.message;
+        } finally {
+            btn.disabled = false;
+            isSubmitting = false;
+        }
+    }
+
+    function renderBookingsTable() {
+        const tbody = document.getElementById('bookingsTbody');
+        const onlyMine = document.getElementById('chkOnlyMyBookings').checked;
+        const myName = document.getElementById('brokerNameInput').value.trim().toUpperCase();
+        const searchQ = (document.getElementById('fltBookingsSearch').value || "").trim().toLowerCase();
+
+        let list = onlyMine && myName
+            ? activeBookings.filter(b => b.brokerName === myName)
+            : activeBookings;
+
+        if (searchQ) {
+            list = list.filter(b => {
+                const hay = `${b.bookingId} ${b.brokerName} ${b.partyName} ${b.grade} ${b.make} ${b.size} ${b.assignedDetail}`.toLowerCase();
+                return hay.includes(searchQ);
+            });
+        }
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:28px; color:#64748b;">No active bookings found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = "";
+        list.forEach(b => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td class="mono"><b>${b.bookingId}</b></td>
+                <td>${b.timestamp}</td>
+                <td><span class="badge b-held">${b.brokerName}</span></td>
+                <td><b>${b.partyName}</b></td>
+                <td>${b.category}</td>
+                <td><b>${b.grade}</b> (${b.make})</td>
+                <td>${b.size}</td>
+                <td class="num"><b>${b.bookedPcs}</b></td>
+                <td class="mono">${b.bookedWtMt}</td>
+                <td class="mono" style="font-size:11.5px;">${b.assignedDetail}</td>
+                <td style="color:#b45309; font-weight:700;">${b.expiresAt}</td>
+                <td><button class="btn btn-danger" onclick='releaseBooking(${JSON.stringify(b.bookingId)})'>Release</button></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    async function releaseBooking(bookingId) {
+        const brokerName = document.getElementById('brokerNameInput').value.trim().toUpperCase();
+        if (!brokerName) {
+            return alert("Enter your Broker Name in the top bar first to release your booking.");
+        }
+        if (!confirm(`Release Booking ${bookingId} back into available stock?`)) return;
+
+        try {
+            const res = await fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: "release",
+                    bookingId: bookingId,
+                    brokerName: brokerName
+                })
+            });
+            const result = await res.json();
+            if (!result.success) return alert(result.error || "Could not release booking.");
+            alert(result.message);
+            loadLiveStock(true);
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    }
+
+    function shareLastBookingWA() {
+        if (!lastConfirmedBooking) return;
+        const b = lastConfirmedBooking;
+        let msg = `*🔒 DM SONS METAL — Stock Booking Confirmed*\n`;
+        msg += `*Booking ID:* ${b.bookingId}\n`;
+        msg += `*Broker:* ${b.brokerName}\n`;
+        msg += `*Party Name:* ${b.partyName}\n`;
+        msg += `*Total:* ${b.totalPcs} pc(s) (${b.totalWtMt} MT)\n`;
+        msg += `*Hold Valid Till:* ${b.expiresAt}\n\n`;
+        msg += `*Allocated Material:*\n`;
+        (b.allocatedSummary || []).forEach((line, i) => {
+            msg += `${i + 1}. ${line}\n`;
+        });
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+</script>
+</body>
+</html>
